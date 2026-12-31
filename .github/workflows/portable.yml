@@ -20,7 +20,7 @@ jobs:
           $dest = Join-Path $env:RUNNER_TEMP 'Lumi 便携'
           New-Item -Type Directory $dest | Out-Null
           Copy-Item agent-orchestrator,market,art,LCC-STOP.cmd,Lumi.vbs,welcome.py,demo.html,README.md -Destination $dest -Recurse
-
+          Copy-Item docs -Destination $dest -Recurse -Exclude *.mp4
           foreach ($name in 'Lumi','Dashboard') {
             & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /codepage:65001 "/out:$dest/$name.exe" launcher.cs
             if ($LASTEXITCODE) { throw 'launcher failure' }
