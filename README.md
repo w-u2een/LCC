@@ -10,9 +10,9 @@
 | --- | --- |
 | ![模拟分工](docs/media/collaboration.png) | ![Windows 看板](docs/media/dashboard.png) |
 
-**[下载 Windows x64 便携预览版](https://github.com/w-u2een/LCC/actions/runs/53000929074/artifacts/18345320803)** · [只体验离线演示](https://github.com/w-u2een/LCC/raw/refs/heads/portable-4.1/demo.html) · [构建与验证记录](https://github.com/w-u2een/LCC/actions/runs/53000929074)
+**[下载 Windows x64 便携预览版](https://github.com/w-u2een/LCC/actions/runs/53001173603/artifacts/18344611980)** · [只体验离线演示](https://github.com/w-u2een/LCC/releases/download/v4.1.0-rc.1/demo.html) · [构建与验证记录](https://github.com/w-u2een/LCC/actions/runs/53001173603)
 
-预览构建需要登录 GitHub，下载后先解压外层，再解压其中的 `Lumi-Windows-x64.zip`。`SHA256.txt` 对应内层文件。
+Windows 预览包未签名，下载需要登录 GitHub，构建保留至 2027-03-31，下载后先解压外层，再解压其中的 `Lumi-Windows-x64.zip`。`SHA256.txt` 对应内层文件。
 
 ## 我需要什么账号？
 
