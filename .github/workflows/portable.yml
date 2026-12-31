@@ -20,6 +20,11 @@ jobs:
           $dest = Join-Path $env:RUNNER_TEMP 'Lumi 便携'
           New-Item -Type Directory $dest | Out-Null
           Copy-Item agent-orchestrator,market,art,LCC-STOP.cmd,Lumi.vbs,welcome.py,demo.html,README.md -Destination $dest -Recurse
+
+          foreach ($name in 'Lumi','Dashboard') {
+            & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /codepage:65001 "/out:$dest/$name.exe" launcher.cs
+            if ($LASTEXITCODE) { throw 'launcher failure' }
+          }
           $rt = New-Item -Type Directory "$dest/runtime"
           $src = $env:pythonLocation
           Copy-Item "$src/python.exe","$src/pythonw.exe","$src/*.dll","$src/LICENSE.txt","$src/DLLs","$src/tcl" -Destination $rt -Recurse
@@ -40,6 +45,12 @@ jobs:
           Pop-Location
           Compress-Archive -Path "$dest/*" -DestinationPath Lumi-Windows-x64.zip
           (Get-FileHash Lumi-Windows-x64.zip).Hash | Set-Content SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            dashboard.png
+            collaboration.png
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-preview
