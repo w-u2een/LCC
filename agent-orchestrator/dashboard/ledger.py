@@ -1,10 +1,11 @@
 import os,sqlite3,json,time,secrets,re,hashlib,sys,subprocess,threading
 from pathlib import Path
 from contextlib import contextmanager
-ROOT=Path(os.environ.get('LUMI_HOME',r'D:\Spring\AgentOrchestrator'))
+ROOT=Path(os.environ.get('LUMI_HOME') or Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData'/'Local')/'LumiCommandCenter').expanduser()
+if not ROOT.is_absolute():raise ValueError('LUMI_HOME must be absolute')
 BASE=Path(__file__).resolve().parent
 NAMES='Nova Astra Lyra Orion Vega Sirius Celeste Altair Elara Atlas Aurora Sol Estelle Cosmo Selene Aster Iris Hazel Willow Clover Fern Ivy Olive Maple River Sky Flora Aspen Sage Rowan Cedar Dawn Aria Elio Mira Noelle Eden Vera Elise Clara Theo Luca Felix Hugo Julian Finn Ellis Leon Aether Echo Rune Zephyr Sylvie Eira Nox Lux Nyx Freya Kai Rhea Juno Cassian Althea Seren'.split()
-DEFAULT={'launch':'smart','privacy':False,'refresh':60,'names':NAMES,'meters':True}
+DEFAULT={'launch':'smart','privacy':False,'refresh':60,'names':NAMES,'meters':False}
 def config():
     try:return DEFAULT|json.loads((ROOT/'settings.json').read_text('utf-8-sig'))
     except FileNotFoundError:return DEFAULT.copy()

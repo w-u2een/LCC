@@ -20,7 +20,7 @@ addEventListener('message',e=>{
  if(error)item.reject(Error('MCP'));else item.resolve(result)
 })
 async function startBridge(){
- const init=await request('ui/initialize',{appInfo:{name:'Lumi Command Center',version:'4.0.2'},appCapabilities:{},protocolVersion:'2026-01-26'})
+ const init=await request('ui/initialize',{appInfo:{name:'Lumi Command Center',version:'4.1.0-rc.1'},appCapabilities:{},protocolVersion:'2026-01-26'})
  theme(init?.hostContext)
  send({method:'ui/notifications/initialized',params:{}})
 }

@@ -332,7 +332,7 @@ print(json.dumps(dict(type='final',reason=dict(kind='completed'),text='demo')))
         raw='\n'.join(json.dumps(x|dict(jsonrpc='2.0',id=n)) for n,x in enumerate(req))+'\n'
         p=subprocess.run([sys.executable,'-B',PLUGIN/'lumi.py'],input=raw.encode(),capture_output=True,check=True)
         init,tools,resources=[json.loads(line)['result'] for line in p.stdout.splitlines()]
-        self.assertEqual(init['serverInfo']['version'],'4.0.2')
+        self.assertEqual(init['serverInfo']['version'],'4.1.0-rc.1')
         self.assertIn('lcc_dispatch',[t['name'] for t in tools['tools']])
         self.assertTrue(any('v401' in x['uri'] for x in resources['resources']))
 

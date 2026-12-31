@@ -1,12 +1,12 @@
 # 运行与交接
 
-在调用者工作目录执行，路径以本机全局安装为例。py312 需要 PyYAML，读取本机 v4 日志使用该环境 Library/bin/zstd.exe。使用可信的 CLI 和工作根目录。
+在调用者工作目录执行，路径以本机全局安装为例。当前解释器需要 PyYAML，读取本机 v4 日志使用该环境 Library/bin/zstd.exe。使用可信的 CLI 和工作根目录。
 
 ```powershell
 $S = "$HOME\.codex\skills\agent-orchestrator\scripts"
 $env:PYTHONUTF8='1'
-conda run --no-capture-output -n py312 python -B "$S\doctor.py"
-conda run --no-capture-output -n py312 python -B "$S\dispatch.py" work/job.json --out work/preview
+python -B "$S\doctor.py"
+python -B "$S\dispatch.py" work/job.json --out work/preview
 ```
 
 以下为独立执行阶段。仅在用户明确选择本批方案并确认费用、材料和权限后运行。预览、批准和派发保持相同工作目录，混合批次沿用已经登记的唯一批次号并一次批准完整清单。主控按 SKILL.md 监督并主动核查心跳。
@@ -14,10 +14,10 @@ conda run --no-capture-output -n py312 python -B "$S\dispatch.py" work/job.json 
 ```powershell
 $env:LUMI_RUN = [guid]::NewGuid().ToString('N').Substring(0,24)
 $env:LUMI_TITLE = '本轮任务'
-conda run --no-capture-output -n py312 python -B "$S\guard.py" approve --dsh work/job.json
+python -B "$S\guard.py" approve --dsh work/job.json
 if ($LASTEXITCODE -ne 0) { throw '批准失败，停止派发' }
-conda run --no-capture-output -n py312 python -B "$S\dispatch.py" work/job.json --out work/run1 --execute --confirmed
-conda run --no-capture-output -n py312 python -B "$S\monitor.py" work/run1
+python -B "$S\dispatch.py" work/job.json --out work/run1 --execute --confirmed
+python -B "$S\monitor.py" work/run1
 ```
 
 本机检查和预览需启动 Conda 与 DSH，可能耗时数十秒。预览只准备目录和配置，不运行推理。每次 --out 必须是新目录。预览和实际运行都会复制 files，勿传密钥。传入绝对文件路径或相对调用者目录的路径，文件须不同名，副本直接放在 workspace 根目录。新建 JSON，不要直接运行来自第三方的清单。

@@ -91,7 +91,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         if self.path=='/state':
             view=history()
-            view['version']='4.0.2'
+            view['version']='4.1.0-rc.1'
             try:view['guard']=guard.status()
             except Exception:view['guard']={'action':'unknown','runs':{}}
             return self.respond(dumps(view))

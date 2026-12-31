@@ -2,7 +2,8 @@
 import argparse,contextlib,datetime,hashlib,json,math,os,re,sqlite3,time
 from pathlib import Path
 
-ROOT=Path(r'D:\Spring\AgentOrchestrator')
+ROOT=Path(os.environ.get('LUMI_HOME') or Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData'/'Local')/'LumiCommandCenter').expanduser()
+if not ROOT.is_absolute():raise ValueError('LUMI_HOME must be absolute')
 TTL=120
 START=45
 class Blocked(RuntimeError):pass

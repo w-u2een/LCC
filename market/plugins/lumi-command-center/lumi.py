@@ -226,7 +226,7 @@ def serve():
             method=req['method']
             if method=='initialize':
                 version=req['params']['protocolVersion']
-                result=dict(protocolVersion=version if version in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-06-18',capabilities={'tools':{},'resources':{}},serverInfo=dict(name='lumi',version='4.0.2'))
+                result=dict(protocolVersion=version if version in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-06-18',capabilities={'tools':{},'resources':{}},serverInfo=dict(name='lumi',version='4.1.0-rc.1'))
             elif method=='tools/list':result={'tools':tools}
             elif method=='resources/list':result={'resources':[resource,native.resource]}
             elif method=='resources/templates/list':result={'resourceTemplates':[]}

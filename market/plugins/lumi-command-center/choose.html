@@ -22,5 +22,5 @@ addEventListener('message',e=>{
  })
 })
 btn.onclick=()=>{btn.disabled=true;send({id:2,method:'ui/message',params:{role:'user',content:[{type:'text',text:'我选择 '+picked+'，请复核费用和权限后再派发。'}]}})}
-send({id:1,method:'ui/initialize',params:{appInfo:{name:'lumi',version:'4.0.2'},appCapabilities:{},protocolVersion:'2026-01-26'}})
+send({id:1,method:'ui/initialize',params:{appInfo:{name:'lumi',version:'4.1.0-rc.1'},appCapabilities:{},protocolVersion:'2026-01-26'}})
 </script></html>

@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory() as t:
         assert post('private','待复核')==400
         assert post('test','采纳')==400
         assert post('test','待复核')==200
-        assert native.invoke('lcc_view',dict(route='/state'))['_meta']['lumiData']['version']=='4.0.2'
+        assert native.invoke('lcc_view',dict(route='/state'))['_meta']['lumiData']['version']=='4.1.0-rc.1'
         print('PASS HTTP authorization, private notes, review eligibility, native bridge')
         with sync_playwright() as pw:
             browser=pw.chromium.launch(channel='chrome',headless=True,args=['--disable-background-networking'])

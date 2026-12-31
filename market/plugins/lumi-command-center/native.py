@@ -39,7 +39,7 @@ def invoke(name,args):
             route='/docs?'+urllib.parse.urlencode({k:q[k][0] for k in ('job','mid')})
         elif route!='/state':raise ValueError()
         data=local(route,None)
-        if route=='/state' and data.get('version')!='4.0.2':
+        if route=='/state' and data.get('version')!='4.1.0-rc.1':
             data['guard']={'action':'unknown','runs':{}}
     elif name=='lcc_action' and route in ('/note','/settings','/refresh','/guard','/web') and isinstance(args['body'],dict):
         if route=='/guard':

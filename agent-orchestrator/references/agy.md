@@ -23,10 +23,10 @@ $env:LUMI_TITLE='空标题修复'
 $script="$HOME/.codex/skills/agent-orchestrator/scripts"
 $manifest='D:/example/jobs/work.json'
 $out='D:/example/jobs/run01'
-conda run --no-capture-output -n py312 python -B "$script/batch.py" $manifest --out $out --bounded 1200
+python -B "$script/batch.py" $manifest --out $out --bounded 1200
 # 确认范围和摘要后在同一环境执行。替换 <digest>。
-conda run --no-capture-output -n py312 python -B "$script/batch.py" $manifest --out $out --bounded 1200 --confirmed '<digest>'
-conda run --no-capture-output -n py312 python -B "$script/jobs.py" result "$out/builder"
+python -B "$script/batch.py" $manifest --out $out --bounded 1200 --confirmed '<digest>'
+python -B "$script/jobs.py" result "$out/builder"
 ```
 
 - 预览哈希绑定批次、目录、时限、成员、任务和材料。预览摘要只用于防止变化，不能代替授权。不要把敏感清单保存在项目版本库。运行目录含提示、工作副本、原件和输出。看板隐私不会清除这些文件。

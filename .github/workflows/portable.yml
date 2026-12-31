@@ -1,0 +1,44 @@
+name: Windows portable
+on:
+  push:
+    branches: [portable-4.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Assemble portable folder
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'Lumi 便携'
+          New-Item -Type Directory $dest | Out-Null
+          Copy-Item agent-orchestrator,market,art,LCC-STOP.cmd,Lumi.vbs,welcome.py,demo.html,README.md -Destination $dest -Recurse
+          $rt = New-Item -Type Directory "$dest/runtime"
+          $src = $env:pythonLocation
+          Copy-Item "$src/python.exe","$src/pythonw.exe","$src/*.dll","$src/LICENSE.txt","$src/DLLs","$src/tcl" -Destination $rt -Recurse
+          robocopy "$src/Lib" "$rt/Lib" /E /XD site-packages __pycache__ test tests ensurepip /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { throw 'stdlib copy failed' }
+          $global:LASTEXITCODE=0
+          python -m pip install --only-binary=:all: --target "$rt/Lib/site-packages" PyYAML==6.0.3
+          if ($LASTEXITCODE) { throw 'dependency failure' }
+          Copy-Item portable-smoke.py $dest
+          Push-Location $dest
+          & "$rt/python.exe" -E -s -B portable-smoke.py
+          if ($LASTEXITCODE) { throw 'smoke failure' }
+          Remove-Item -LiteralPath portable-smoke.py
+          Pop-Location
+          Compress-Archive -Path "$dest/*" -DestinationPath Lumi-Windows-x64.zip
+          (Get-FileHash Lumi-Windows-x64.zip).Hash | Set-Content SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-preview
+          path: |
+            Lumi-Windows-x64.zip
+            SHA256.txt

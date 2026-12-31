@@ -1,6 +1,6 @@
 ---
 name: agent-orchestrator
-description: Lumi Command Center 4.0.2。日常工程、大型资料、独立实现、批处理、审查和 Astra 节约模式的分工。按授权自主判断是否用 Neon 或 Helium，处理 AGY、批次、用量和恢复。仅明确指定时考虑 DSH、DeepSeek、Swarm。
+description: Lumi Command Center 4.1.0-rc.1。日常工程、大型资料、独立实现、批处理、审查和 Astra 节约模式的分工。按授权自主判断是否用 Neon 或 Helium，处理 AGY、批次、用量和恢复。仅明确指定时考虑 DSH、DeepSeek、Swarm。
 ---
 
 # Lumi Command Center 4.0
@@ -17,7 +17,7 @@ description: Lumi Command Center 4.0.2。日常工程、大型资料、独立实
 
 ## 执行与收集
 
-1. Windows 用 conda run --no-capture-output -n py312 python -B。命令以本 Skill 为根。每批在进程内设新 LUMI_RUN（24 位随机十六进制）和简短 LUMI_TITLE。按 [看板规则](references/dashboard.md) 单人记账，多成员优先复用当前原生看板，只开一次。
+1. Windows 便携版用安装目录下的 runtime\python.exe -B，以下示例中的 python 均替换为该绝对路径。源码版使用当前环境 python -B。命令以本 Skill 为根。每批在进程内设新 LUMI_RUN（24 位随机十六进制）和简短 LUMI_TITLE。按 [看板规则](references/dashboard.md) 单人记账，多成员优先复用当前原生看板，只开一次。
 2. 优先使用 batch.py 做有明确时间边界的 AGY 批次。预览并检验材料与范围，再用本批摘要执行。限时许可只覆盖固定清单，启动时核对主控额度，运行中不依赖主控在线和持续额度更新，不可续期。额度须持续核对的任务使用严格监督。无金额硬上限的无人值守需要用户单独明示。
 3. 限时任务优先直接阻塞收取进程结果。宿主允许时对外层等待和结果收集设 240000～300000ms。jobs.py wait 只读，不延长执行时间。不要反复 observe，除非用户询问、异常诊断或必须监督。MCP 的 lcc_wait 和 lcc_wait_batch 仅收取插件任务。不要在不确定宿主会唤醒时提前结束本轮。
 4. 先读精简结果，按风险查差异、来源和关键接口。工作者自报测试与本地验证分开。测试脚本需先审阅，在授权环境内运行。医学、权限、数据安全和关键产品判断必须独立复核。缺少记录不得认定验收通过。用量未知不记为零，会话增量不换算成订阅扣费。验收后按看板规则记录。
