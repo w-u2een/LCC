@@ -33,6 +33,10 @@ jobs:
           & "$rt/python.exe" -E -s -B portable-smoke.py
           if ($LASTEXITCODE) { throw 'smoke failure' }
           Remove-Item -LiteralPath portable-smoke.py
+          python -m pip install playwright
+          python "$env:GITHUB_WORKSPACE/portable-browser.py"
+          if ($LASTEXITCODE) { throw 'browser failure' }
+          Move-Item dashboard.png,collaboration.png $env:GITHUB_WORKSPACE
           Pop-Location
           Compress-Archive -Path "$dest/*" -DestinationPath Lumi-Windows-x64.zip
           (Get-FileHash Lumi-Windows-x64.zip).Hash | Set-Content SHA256.txt
@@ -42,3 +46,5 @@ jobs:
           path: |
             Lumi-Windows-x64.zip
             SHA256.txt
+            dashboard.png
+            collaboration.png
