@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lumi Command Center"
+  short_description: "按任务选择 Astra、Neon High 和 Helium XHigh，支持节约模式"
+  default_prompt: "Use $agent-orchestrator to select an efficient workflow within the current authorization and verify the result."

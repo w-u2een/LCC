@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><style>
+:root{color-scheme:light dark}body{font:14px/1.6 system-ui;margin:12px}strong{font-size:17px}label{display:flex;gap:10px;border:1px solid #8886;border-radius:12px;margin:10px 0;padding:12px;cursor:pointer;overflow-wrap:anywhere}label:has(:checked){border-color:#9780e6;background:#9a83ee15}button{padding:9px 16px;border:0;border-radius:12px;background:#c7b6fc;color:#221c34;font:inherit;cursor:pointer}small{opacity:.8}
+</style><strong>✦ Lumi　协作方案</strong><div id="plans"></div><button disabled>将选择发回对话</button><p><small>仅发送选择，派发前仍需在对话中确认费用和权限。</small></p>
+<script>
+const root=document.querySelector('#plans'),btn=document.querySelector('button')
+const send=o=>parent.postMessage({jsonrpc:'2.0',...o},'*')
+let picked=''
+addEventListener('message',e=>{
+ if(e.source!==parent)return
+ const d=e.data
+ if(d?.id===1&&d.result)send({method:'ui/notifications/initialized',params:{}})
+ if(d?.id===2)btn.textContent=d.error?'请直接在对话中回复方案':'已发回对话'
+ if(d?.method!=='ui/notifications/tool-result')return
+ const choices=d.params.structuredContent.choices
+ picked='';btn.disabled=true;btn.textContent='将选择发回对话'
+ root.replaceChildren()
+ choices.forEach((c,i)=>{
+ const l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span')
+ r.type='radio';r.name='plan';r.onchange=()=>{picked=t.textContent+'（方案 '+c.plan+'）';btn.disabled=false}
+ t.textContent=String.fromCharCode(65+i)+' · '+c.title+' · '+c.platform+(c.bounded_seconds?' · 限时 '+c.bounded_seconds+' 秒':' · 严格监督')+'　'+c.jobs.map(j=>[j.model,j.effort,j.mode,j.members].filter(Boolean).join(' / ')).join('，')
+ l.append(r,t);root.append(l)
+ })
+})
+btn.onclick=()=>{btn.disabled=true;send({id:2,method:'ui/message',params:{role:'user',content:[{type:'text',text:'我选择 '+picked+'，请复核费用和权限后再派发。'}]}})}
+send({id:1,method:'ui/initialize',params:{appInfo:{name:'lumi',version:'4.0.2'},appCapabilities:{},protocolVersion:'2026-01-26'}})
+</script></html>

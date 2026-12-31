@@ -1,0 +1,11 @@
+Render just one image for this request. Return the first result without automatically making any extra versions.
+
+Create one square, transparent 1024 × 1024 PNG avatar. Center the complete object with its longest dimension at 80% of the canvas. Keep all details inside a centered circle of diameter 88% of the canvas.
+
+A gently arched freesia spray. One large open apricot trumpet faces left, a smaller half-open one points up, and a round pink bud finishes the arc to the right. Keep all three on a short common stem. Color anchors #F08C7D and #FFDFB0.
+
+If provided, use the attached Lumi star only as a reference for the glass material, soft reflections, volume and lighting. If no image is attached, render directly from this brief. These are new botanical companions for Lumi’s garden. Do not include Lumi, reproduce her four-point silhouette, or transfer her blue-white palette.
+
+Sculpt each botanical form from softly domed translucent opal glass. Keep a milky body, subtle inner refraction, a broad silky upper-left reflection and rich color pooled at the edges. Let the color run from the first swatch in thicker glass to the second in thinner illuminated areas. A natural petal fold, seed or calyx takes the place of a glowing core. Only reflected light, no self-illumination.
+
+Use a straight-on orthographic camera and a compact, readable silhouette with rounded edges. Keep overlaps clear at 32 px. Prioritize the silhouette over exact small counts. Use only the requested parts, joined as one cohesive emblem per design. No fine veins, outlines, freestanding specks, extra foliage, faces, text, initials, stars, decorative sparkles, badges, frames, shadows on the background or checkerboard. True alpha transparency to the edges.

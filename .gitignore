@@ -1,0 +1,19 @@
+# Historical work can contain prompts, private responses and backups.
+/archive/
+/rollback/
+/.local/
+/migration-*.txt
+**/__pycache__/
+*.py[cod]
+*.db*
+*.sqlite*
+*.lock
+local*.url.txt
+settings.json
+.env*
+*.zip
+*.jsonl
+*.log
+/runs/
+
+/market/plugins/lumi-command-center/.mcp.json

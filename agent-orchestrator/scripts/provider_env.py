@@ -1,0 +1,21 @@
+"""Explicit per-process environment. Never pass arbitrary controller credentials."""
+import os
+
+_COMMON = frozenset("""
+SYSTEMROOT WINDIR SYSTEMDRIVE COMSPEC PATH PATHEXT TEMP TMP USERPROFILE USERNAME
+HOME HOMEDRIVE HOMEPATH APPDATA LOCALAPPDATA PROGRAMDATA PROGRAMFILES PROGRAMFILES(X86)
+COMMONPROGRAMFILES COMMONPROGRAMFILES(X86) PROCESSOR_ARCHITECTURE NUMBER_OF_PROCESSORS
+OS LANG LC_ALL TZ TERM NO_COLOR HTTPS_PROXY HTTP_PROXY ALL_PROXY NO_PROXY
+SSL_CERT_FILE SSL_CERT_DIR NODE_EXTRA_CA_CERTS
+""".split())
+_EXTRA = {
+    'DSH': {'DSH_HOME', 'SPACETIME_API_KEY'},
+    'AGY': {'AGY_HOME', 'GOOGLE_CLOUD_PROJECT', 'GOOGLE_CLOUD_LOCATION'},
+    'meter': set(),
+    'reader': set(),
+}
+
+
+def provider_env(platform):
+    allowed = _COMMON | _EXTRA[platform]
+    return {k: v for k, v in os.environ.items() if k.upper() in allowed}

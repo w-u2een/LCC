@@ -1,0 +1,1 @@
+{"name":"lumi-command-center","version":"4.0.2","description":"Lumi 协作看板 · 本机 DSH 与 AGY 调度、用量、进度与验收。","skills":"./skills/","mcpServers":"./.mcp.json","interface":{"displayName":"Lumi Command Center","shortDescription":"在侧栏或独立网页观察团队协作","brandColor":"#9881CD"}}

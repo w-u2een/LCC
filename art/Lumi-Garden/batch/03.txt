@@ -1,0 +1,15 @@
+Create ONE square transparent PNG sprite sheet with exactly FOUR distinct botanical avatars in a precise invisible 2 × 2 grid. Prefer 2048 × 2048 pixels, or the highest available square resolution. Use the same scale and light in every cell. Center the objects at (25%,25%), (75%,25%), (25%,75%) and (75%,75%) measured from the top left. Each object spans about 80% of its own cell on its longest axis and fits within a circle of diameter 88% of that cell. Leave the middle seams empty. No visible grid or labels.
+
+TOP LEFT — A pair of round hazelnuts nestled together, one high, one low, each with a distinct pointed tip. Their lower halves sit in a shared scalloped olive husk. Give each toasted amber nut a broad curved reflection. Color anchors #A65A35 and #EAB576.
+
+TOP RIGHT — One short bowed willow twig supports three long blade-shaped leaves cascading together. The middle leaf hangs lowest and the outer leaves turn gently away. Make each blade wide enough to read, with clear air between tips. Color anchors #579E76 and #C0DF87.
+
+BOTTOM LEFT — A single amber-red maple leaf tilted slightly left. One dominant upper lobe, two wide side lobes and two short basal lobes form a crisp five-lobed outline. Use deep notches, smooth margins and a tiny curved petiole. Color anchors #D64B32 and #FFAF43.
+
+BOTTOM RIGHT — A compact cedar sprig seen straight on. Three tiers of broad, flattened evergreen fans step outward toward the base, building a soft triangular canopy. Each fan is fused glass with two rounded scallops. No individual needles or trunk. Color anchors #24786E and #7EC4AA.
+
+Use the attached lumi_avatar_blue.png only as a reference for the glass material, soft reflections, volume and lighting. These are new botanical companions for Lumi’s garden. Do not include Lumi, reproduce her four-point silhouette, or transfer her blue-white palette.
+
+Sculpt each botanical form from softly domed translucent opal glass. Keep a milky body, subtle inner refraction, a broad silky upper-left reflection and rich color pooled at the edges. Let the color run from the first swatch in thicker glass to the second in thinner illuminated areas. A natural petal fold, seed or calyx takes the place of a glowing core. Only reflected light, no self-illumination.
+
+Use a straight-on orthographic camera and a compact, readable silhouette with rounded edges. Keep overlaps clear at 32 px. Prioritize the silhouette over exact small counts. Use only the requested parts, joined as one cohesive emblem per design. No fine veins, outlines, freestanding specks, extra foliage, faces, text, initials, stars, decorative sparkles, badges, frames, shadows on the background or checkerboard. True alpha transparency to the edges. Each cell is independent. Do not blend the four subjects, swap their positions or combine their colors.

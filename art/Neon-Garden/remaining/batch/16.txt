@@ -1,0 +1,17 @@
+Render just one image for this request. Return the first result without automatically making any extra versions.
+
+Create ONE square transparent PNG sprite sheet with exactly FOUR distinct botanical avatars in a precise invisible 2 × 2 grid. Prefer 2048 × 2048 pixels, or the highest available square resolution. Use the same scale and light in every cell. Center the objects at (25%,25%), (75%,25%), (25%,75%) and (75%,75%) measured from the top left. Each object spans about 80% of its own cell on its longest axis and fits within a circle of diameter 88% of that cell. Leave the middle seams empty. No visible grid or labels.
+
+TOP LEFT — A short cascade of wisteria. Two generous wavy lavender florets at the top overlap a narrower middle pair and one deep-violet drop bud at the bottom. Keep the cluster tapering like an inverted bunch of grapes. Color anchors #8055B9 and #D6AEFF.
+
+TOP RIGHT — A small silver-dollar eucalyptus stem slanting upward to the right. Three broad coin-shaped blue-green leaves alternate along the stem, decreasing in size. Use overlapping discs with crisp darker edges. Color anchors #367F91 and #9DD4CB.
+
+BOTTOM LEFT — One large heart-shaped anthurium spathe in lacquered carmine glass. A deep notch divides its rounded shoulders, and a long lower tip curves left. A bold golden spadix leans diagonally out of the center. Color anchors #B52856 and #FB7896.
+
+BOTTOM RIGHT — Two short cinnamon bark scrolls fused side by side, one slightly longer. Seen obliquely from their open ends, each shows a thick inward C curl. A broad warm copper band of reflection runs down the smooth sienna bark. Color anchors #A84E29 and #EFAF6A.
+
+If provided, use the attached Lumi star only as a reference for the glass material, soft reflections, volume and lighting. If no image is attached, render directly from this brief. These are new botanical companions for Lumi’s garden. Do not include Lumi, reproduce her four-point silhouette, or transfer her blue-white palette.
+
+Sculpt each botanical form from softly domed translucent opal glass. Keep a milky body, subtle inner refraction, a broad silky upper-left reflection and rich color pooled at the edges. Let the color run from the first swatch in thicker glass to the second in thinner illuminated areas. A natural petal fold, seed or calyx takes the place of a glowing core. Only reflected light, no self-illumination.
+
+Use a straight-on orthographic camera and a compact, readable silhouette with rounded edges. Keep overlaps clear at 32 px. Prioritize the silhouette over exact small counts. Use only the requested parts, joined as one cohesive emblem per design. No fine veins, outlines, freestanding specks, extra foliage, faces, text, initials, stars, decorative sparkles, badges, frames, shadows on the background or checkerboard. True alpha transparency to the edges. Each cell is independent. Do not blend the four subjects, swap their positions or combine their colors.
