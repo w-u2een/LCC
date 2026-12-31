@@ -16,14 +16,15 @@ SRC = ROOT/"agent-orchestrator"
 PY = Path(sys.executable).with_name("python.exe")
 MCP = ROOT/"market/plugins/lumi-command-center/lumi.py"
 STATE = DATA/"portable-install.json"
-ARGS = ["-E","-s","-B",str(MCP)]
+ARGS = ["-E","-s","-X","utf8","-B",str(MCP)]
 QUIET = subprocess.CREATE_NO_WINDOW
 
 def probe():
     req = [{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}},
            {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}]
     result = subprocess.run([PY,*ARGS],input=b"".join((json.dumps(x)+"\n").encode() for x in req),
-        capture_output=True,timeout=20,check=True,creationflags=QUIET)
+        capture_output=True,timeout=20,creationflags=QUIET)
+    if result.returncode: raise ValueError(result.stderr.decode("utf8","replace")[-1200:])
     replies = {x["id"]:x["result"] for x in map(json.loads,result.stdout.splitlines())}
     if not {"lcc_route","lcc_dashboard","lcc_status"} <= {t["name"] for t in replies[2]["tools"]}:
         raise ValueError("MCP 工具不完整")
